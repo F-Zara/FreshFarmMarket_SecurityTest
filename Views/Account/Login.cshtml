@@ -1,0 +1,70 @@
+﻿@using Microsoft.Extensions.Configuration
+@inject IConfiguration Configuration
+@model FreshFarmMarket.ViewModels.LoginViewModel
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-4">
+            <div class="text-center mb-4">
+                <i class="bi bi-basket-fill text-success" style="font-size: 4rem;"></i>
+                <h2 class="fw-bold mt-2">Welcome Back!</h2>
+                <p class="text-muted">Login to access your Fresh Farm account</p>
+            </div>
+
+            <div class="card p-4">
+                <form asp-action="Login" method="post" id="loginForm">
+                    @if (TempData["SuccessMessage"] != null)
+                    {
+                        <div class="alert alert-success small">@TempData["SuccessMessage"]</div>
+                    }
+                    @if (TempData["ErrorMessage"] != null)
+                    {
+                        <div class="alert alert-danger small">@TempData["ErrorMessage"]</div>
+                    }
+
+                    <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+                    <div class="form-floating mb-3">
+                        <input asp-for="Email" class="form-control" placeholder="name@example.com" />
+                        <label asp-for="Email">Email Address</label>
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input asp-for="Password" class="form-control" placeholder="Password" />
+                        <label asp-for="Password">Password</label>
+                        <span asp-validation-for="Password" class="text-danger small"></span>
+                    </div>
+
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" asp-for="RememberMe">
+                        <label class="form-check-label text-muted" asp-for="RememberMe">Remember Me</label>
+                    </div>
+
+                    <input type="hidden" id="Token" name="Token" />
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-success btn-lg">Login</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="text-center mt-3">
+                <small class="text-muted">Don't have an account? <a asp-action="Register" class="text-success fw-bold">Register here</a></small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://www.google.com/recaptcha/api.js?render=@Configuration["RecaptchaSettings:SiteKey"]"></script>
+<script>
+    document.getElementById("loginForm").addEventListener("submit", function(event) {
+        event.preventDefault();
+        grecaptcha.ready(function() {
+            grecaptcha.execute('@Configuration["RecaptchaSettings:SiteKey"]', {action: 'login'}).then(function(token) {
+                document.getElementById("Token").value = token;
+                document.getElementById("loginForm").submit();
+            });
+        });
+    });
+</script>

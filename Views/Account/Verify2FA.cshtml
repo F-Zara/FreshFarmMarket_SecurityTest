@@ -1,0 +1,17 @@
+﻿@model FreshFarmMarket.ViewModels.Verify2FAViewModel
+
+<div class="container mt-5">
+    <h2>Two-Factor Authentication</h2>
+    <p>We have sent a code to your email. Please enter it below.</p>
+
+    <form asp-action="Verify2FA" method="post">
+        <input type="hidden" asp-for="Email" />
+
+        <div class="form-group">
+            <label>OTP Code</label>
+            <input asp-for="Code" class="form-control" />
+        </div>
+
+        <button type="submit" class="btn btn-primary mt-2">Verify</button>
+    </form>
+</div>

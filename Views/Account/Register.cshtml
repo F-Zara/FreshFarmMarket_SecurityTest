@@ -1,0 +1,102 @@
+﻿@model FreshFarmMarket.ViewModels.RegisterViewModel
+
+<div class="container mt-4">
+    <div class="row justify-content-center align-items-center">
+        <div class="col-md-8">
+            <div class="card overflow-hidden">
+                <div class="row g-0">
+                    <div class="col-md-5 d-none d-md-block bg-success text-white text-center p-4 d-flex flex-column justify-content-center">
+                        <h2 class="display-6 fw-bold">Fresh Farm Market</h2>
+                        <p class="mt-3">Join our community to get the freshest organic produce delivered to your doorstep.</p>
+                        <i class="bi bi-cart4" style="font-size: 5rem;"></i>
+                    </div>
+
+                    <div class="col-md-7">
+                        <div class="card-body p-4">
+                            <h3 class="card-title text-center text-success mb-4">Create Account</h3>
+
+                            @if (TempData["ErrorMessage"] != null)
+                            {
+                                <div class="alert alert-danger">
+                                    <strong>Error:</strong> @TempData["ErrorMessage"]
+                                </div>
+                            }
+
+                            <form asp-action="Register" method="post" enctype="multipart/form-data">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label asp-for="FullName" class="form-label text-muted small">Full Name</label>
+                                        <input asp-for="FullName" class="form-control" placeholder="John Doe" />
+                                        <span asp-validation-for="FullName" class="text-danger small"></span>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label asp-for="Email" class="form-label text-muted small">Email</label>
+                                        <input asp-for="Email" class="form-control" placeholder="john@example.com" />
+                                        <span asp-validation-for="Email" class="text-danger small"></span>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label asp-for="MobileNo" class="form-label text-muted small">Mobile No</label>
+                                        <input asp-for="MobileNo" class="form-control" placeholder="91234567" />
+                                        <span asp-validation-for="MobileNo" class="text-danger small"></span>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label asp-for="Gender" class="form-label text-muted small">Gender</label>
+                                        <select asp-for="Gender" class="form-select">
+                                            <option value="">Select</option>
+                                            <option value="Male">Male</option>
+                                            <option value="Female">Female</option>
+                                        </select>
+                                        <span asp-validation-for="Gender" class="text-danger small"></span>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label asp-for="CreditCardNo" class="form-label text-muted small">Credit Card (Encrypted)</label>
+                                    <input asp-for="CreditCardNo" class="form-control" placeholder="**** **** **** ****" />
+                                    <span asp-validation-for="CreditCardNo" class="text-danger small"></span>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label asp-for="DeliveryAddress" class="form-label text-muted small">Delivery Address</label>
+                                    <textarea asp-for="DeliveryAddress" class="form-control" rows="2"></textarea>
+                                    <span asp-validation-for="DeliveryAddress" class="text-danger small"></span>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label asp-for="Photo" class="form-label text-muted small">Photo (.JPG only)</label>
+                                    <input asp-for="Photo" type="file" class="form-control" accept=".jpg" />
+                                    <span asp-validation-for="Photo" class="text-danger small"></span>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label asp-for="AboutMe" class="form-label text-muted small">About Me</label>
+                                    <textarea asp-for="AboutMe" class="form-control" rows="2"></textarea>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label asp-for="Password" class="form-label text-muted small">Password</label>
+                                        <input asp-for="Password" class="form-control" type="password" />
+                                        <span asp-validation-for="Password" class="text-danger small"></span>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label asp-for="ConfirmPassword" class="form-label text-muted small">Confirm</label>
+                                        <input asp-for="ConfirmPassword" class="form-control" type="password" />
+                                        <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                                    </div>
+                                </div>
+
+                                <div class="d-grid mt-3">
+                                    <button type="submit" class="btn btn-success btn-lg">Register</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,30 @@
+﻿@model ErrorViewModel
+@{
+    ViewData["Title"] = ViewBag.ErrorTitle ?? "Error";
+}
+
+<div class="container text-center mt-5">
+    <div class="card border-danger shadow-lg" style="max-width: 600px; margin: auto;">
+        <div class="card-header bg-danger text-white">
+            <h1 class="display-4">Oops!</h1>
+        </div>
+        <div class="card-body">
+            <h2 class="card-title text-danger">@ViewData["Title"]</h2>
+            <p class="lead">
+                @if (ViewBag.ErrorMessage != null)
+                {
+                    @ViewBag.ErrorMessage
+                }
+                else
+                {
+                    <text>An error occurred while processing your request.</text>
+                }
+            </p>
+            <hr />
+            <p class="text-muted">
+                If the problem persists, please contact support.
+            </p>
+            <a asp-controller="Home" asp-action="Index" class="btn btn-primary mt-3">Return to Home</a>
+        </div>
+    </div>
+</div>
